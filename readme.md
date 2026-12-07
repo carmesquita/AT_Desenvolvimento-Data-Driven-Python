@@ -11,10 +11,17 @@ O objetivo é gerar perfis de jogadores, sumarização e narração das partidas
 
 ## Arquivos
 
-- `app/dados.py`: função que recebe o ID da partida e retorna os eventos.
-- `teste_dados.py`: teste da função pelo terminal.
+## Arquivos
+
+- `app/dados.py`: funções que buscam os eventos e a escalação da partida na StatsBomb.
+- `app/llm.py`: configuração do modelo de linguagem (OpenRouter).
+- `app/sumarizacao.py`: identifica os eventos principais e gera o resumo com a LLM.
+- `app/perfil.py`: perfil do jogador com passes, finalizações, desarmes e minutos jogados.
+- `app/models.py`: modelos Pydantic de entrada e saída da API.
+- `app/main.py`: API FastAPI com os endpoints `/match_summary` e `/player_profile`.
+- `teste_dados.py`, `teste_sumarizacao.py`, `teste_perfil.py`: testes pelo terminal.
 - `requirements.txt`: bibliotecas utilizadas.
-- `docs/`: prints das saídas.
+- `docs/`: documentação do projeto.
 
 ## Instalação e execução
 
@@ -45,3 +52,9 @@ Saída: as colunas dos eventos e os 5 primeiros eventos da partida (Starting XI,
 Entrada: `python teste_sumarizacao.py` (partida 3869685, final da Copa 2022)
 
 Saída: "Terminou em empate por 3 a 3. Lionel Messi marcou aos 22' e 107', Ángel Di María aos 35' (com assistência de Alexis Mac Allister), e Kylian Mbappé fez três gols, aos 79', 80' (com assistência de Marcus Thuram) e 117'. Houve diversos cartões amarelos ao longo da partida."
+
+### Perfil do jogador
+
+Entrada: `python teste_perfil.py` (partida 3869685, jogador "Lionel Andrés Messi Cuccittini")
+
+Saída: {'nome': 'Lionel Andrés Messi Cuccittini', 'time': 'Argentina', 'passes': 60, 'passes_completos': 49, 'finalizacoes': 5, 'gols': 2, 'desarmes': 2, 'minutos_jogados': 124}
