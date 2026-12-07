@@ -39,3 +39,9 @@ Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 Entrada: `python teste_dados.py` (partida 3895292)
 
 Saída: as colunas dos eventos e os 5 primeiros eventos da partida (Starting XI, Half Start...).
+
+### Sumarização da partida
+
+Entrada: `python teste_sumarizacao.py` (partida 3869685, final da Copa 2022)
+
+Saída: "Terminou em empate por 3 a 3. Lionel Messi marcou aos 22' e 107', Ángel Di María aos 35' (com assistência de Alexis Mac Allister), e Kylian Mbappé fez três gols, aos 79', 80' (com assistência de Marcus Thuram) e 117'. Houve diversos cartões amarelos ao longo da partida."
