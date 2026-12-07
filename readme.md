@@ -11,8 +11,6 @@ O objetivo é gerar perfis de jogadores, sumarização e narração das partidas
 
 ## Arquivos
 
-## Arquivos
-
 - `app/dados.py`: funções que buscam os eventos e a escalação da partida na StatsBomb.
 - `app/llm.py`: configuração do modelo de linguagem (OpenRouter).
 - `app/sumarizacao.py`: identifica os eventos principais e gera o resumo com a LLM.
@@ -38,6 +36,19 @@ Se o PowerShell bloquear a ativação do ambiente, execute o comando abaixo e re
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 ```
+Configure a chave do OpenRouter no terminal:
+
+```powershell
+$env:OPENROUTER_API_KEY = "SUA_CHAVE"
+```
+
+Para iniciar a API:
+
+```powershell
+python -m uvicorn app.main:app --port 8001
+```
+
+Acesse http://127.0.0.1:8001/docs para testar os endpoints.
 
 ## Exemplos de entrada e saída
 
@@ -58,3 +69,10 @@ Saída: "Terminou em empate por 3 a 3. Lionel Messi marcou aos 22' e 107', Ánge
 Entrada: `python teste_perfil.py` (partida 3869685, jogador "Lionel Andrés Messi Cuccittini")
 
 Saída: {'nome': 'Lionel Andrés Messi Cuccittini', 'time': 'Argentina', 'passes': 60, 'passes_completos': 49, 'finalizacoes': 5, 'gols': 2, 'desarmes': 2, 'minutos_jogados': 124}
+
+### API FastAPI
+
+POST /player_profile com {"match_id": 3869685, "nome_jogador": "Lionel Andrés Messi Cuccittini"} retorna 200 com o perfil.
+Jogador inexistente retorna 404. "match_id": "abc" retorna 422 (validação do Pydantic). Prints em `docs/`.
+
+Observação: nas narrações, o modelo pode errar detalhes (minutos, placar parcial, equipe de um cartão). Os gols, assistências e estatísticas enviados vêm dos dados da StatsBomb.

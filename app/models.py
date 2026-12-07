@@ -4,7 +4,7 @@ from pydantic import BaseModel
 class MatchSummaryIn(BaseModel):
     match_id: int
 
-#saída -match_summary
+#saida -match_summary
 class MatchSummaryOut(BaseModel):
     match_id: int
     resumo: str
@@ -24,3 +24,14 @@ class PlayerProfileOut(BaseModel):
     gols: int
     desarmes: int
     minutos_jogados: int
+
+#entrada do endpoint match_narration
+class MatchNarrationIn(BaseModel):
+    match_id: int
+    estilo: str
+
+#saida do endpoint match_narration
+class MatchNarrationOut(BaseModel):
+    match_id: int
+    estilo: str
+    narracao: str    
