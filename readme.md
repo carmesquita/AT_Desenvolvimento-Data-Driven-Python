@@ -23,6 +23,8 @@ O objetivo é gerar perfis de jogadores, sumarização e narração das partidas
 - `app/narracao.py`: narração da partida nos estilos formal, humorístico e técnico.
 - `streamlit_app.py`: interface Streamlit (seleção da partida, eventos principais e perfil do jogador).
 - `teste_narracao.py`: teste da narração pelo terminal.
+- `app/agente.py`: agente ReAct (LangChain) com ferramentas para consultar eventos e comparar jogadores.
+- `teste_agente.py`: teste do agente pelo terminal.
 
 ## Instalação e execução
 
@@ -85,3 +87,11 @@ POST /player_profile com {"match_id": 3869685, "nome_jogador": "Lionel Andrés M
 Jogador inexistente retorna 404. "match_id": "abc" retorna 422 (validação do Pydantic). Prints em `docs/`.
 
 Observação: nas narrações, o modelo pode errar detalhes (minutos, placar parcial, equipe de um cartão). Os gols, assistências e estatísticas enviados vêm dos dados da StatsBomb.
+
+### Agente ReAct
+
+Entrada: `python teste_agente.py` (partida 3869685)
+
+- "Quem deu mais passes na partida?" → Enzo Fernandez, com 94 passes (ferramenta consultar_eventos, Pass, tempo 0).
+- "Qual jogador teve mais finalizações no primeiro tempo?" → empate entre Mac Allister e Di María, com 2 cada (Shot, tempo 1).
+- "Compare Messi e Mbappé." → tabela comparando passes, finalizações, gols, desarmes e minutos (ferramenta comparar_jogadores).
