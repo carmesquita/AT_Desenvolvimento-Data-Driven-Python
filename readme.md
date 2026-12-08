@@ -16,10 +16,13 @@ O objetivo é gerar perfis de jogadores, sumarização e narração das partidas
 - `app/sumarizacao.py`: identifica os eventos principais e gera o resumo com a LLM.
 - `app/perfil.py`: perfil do jogador com passes, finalizações, desarmes e minutos jogados.
 - `app/models.py`: modelos Pydantic de entrada e saída da API.
-- `app/main.py`: API FastAPI com os endpoints `/match_summary` e `/player_profile`.
+- `app/main.py`: API FastAPI com os endpoints `/match_summary`, `/player_profile` e `/match_narratione`.
 - `teste_dados.py`, `teste_sumarizacao.py`, `teste_perfil.py`: testes pelo terminal.
 - `requirements.txt`: bibliotecas utilizadas.
 - `docs/`: documentação do projeto.
+- `app/narracao.py`: narração da partida nos estilos formal, humorístico e técnico.
+- `streamlit_app.py`: interface Streamlit (seleção da partida, eventos principais e perfil do jogador).
+- `teste_narracao.py`: teste da narração pelo terminal.
 
 ## Instalação e execução
 
@@ -49,6 +52,12 @@ python -m uvicorn app.main:app --port 8001
 ```
 
 Acesse http://127.0.0.1:8001/docs para testar os endpoints.
+
+Para iniciar a interface Streamlit:
+
+```powershell
+streamlit run streamlit_app.py
+```
 
 ## Exemplos de entrada e saída
 
