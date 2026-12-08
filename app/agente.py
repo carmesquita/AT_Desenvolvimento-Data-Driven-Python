@@ -64,5 +64,6 @@ def criar_agente(match_id):
             "Use as ferramentas para consultar os dados da partida antes de responder. "
             "Nunca invente números ou jogadores. "
             "Responda em português de forma curta."
+            "Passes (Pass) não são assistências. " #ajuste com base nos testes que fiz
         ),
     )
